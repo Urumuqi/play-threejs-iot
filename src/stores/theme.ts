@@ -1,11 +1,11 @@
 import { defineStore } from 'pinia'
-import { ref, watch } from 'vue'
+import { ref } from 'vue'
 
 export type ThemeType = 'light' | 'eye-care' | 'dark'
 
 export const useThemeStore = defineStore('theme', () => {
   const currentTheme = ref<ThemeType>('dark')
-  
+
   // 主题配置
   const themes = {
     light: {
@@ -41,13 +41,13 @@ export const useThemeStore = defineStore('theme', () => {
   const applyTheme = (theme: ThemeType) => {
     currentTheme.value = theme
     const themeConfig = themes[theme]
-    
+
     Object.entries(themeConfig).forEach(([key, value]) => {
       if (key !== 'name') {
         document.documentElement.style.setProperty(key, value)
       }
     })
-    
+
     // 保存到 localStorage
     localStorage.setItem('theme', theme)
   }

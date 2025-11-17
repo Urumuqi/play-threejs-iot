@@ -14,7 +14,7 @@
       <el-main class="main-content">
         <div class="demo-wrapper">
           <div ref="canvasContainer" class="canvas-container"></div>
-          
+
           <el-card class="control-panel">
             <template #header>
               <div class="card-header">
@@ -51,7 +51,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, watch } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ArrowLeft } from '@element-plus/icons-vue'
 import * as THREE from 'three'
